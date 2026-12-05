@@ -164,7 +164,7 @@
             "allowedVersions": "<1.8.0"
         },
         {
-            "description": "Caps only hack/tools/install.sh's helm, which is used solely by hack/ci/*.sh (helm repo add/update/template) — that flow is unvalidated on Helm 4 and every chart here is still Chart apiVersion v1. Gardener's tools.mk pins its own separate helm binary at v4.2.4, so aligning is a deliberate migration, not a routine bump.",
+            "description": "Caps only hack/tools/install.sh's helm, which is used solely by hack/ci/*.sh (helm repo add/update/template) — that flow is unvalidated on Helm 4 and every chart here is still Chart apiVersion v1. Gardener's tools.mk pins its own separate helm binary at v4.3.1, so aligning is a deliberate migration, not a routine bump.",
             "matchPackageNames": [
                 "helm/helm"
             ],
@@ -179,7 +179,7 @@
             ]
         },
         {
-            "description": "Follow gardener's Go line: gardener v1.153 builds on go 1.26.x. Caps the go/toolchain directives, the Makefile GOTOOLCHAIN and the golang builder image below 1.27 until gardener moves; patch releases still flow.",
+            "description": "Follow gardener's Go line: gardener v1.155 builds on go 1.26.x. Caps the go/toolchain directives, the Makefile GOTOOLCHAIN and the golang builder image below 1.27 until gardener moves; patch releases still flow.",
             "matchDatasources": [
                 "golang-version",
                 "docker"

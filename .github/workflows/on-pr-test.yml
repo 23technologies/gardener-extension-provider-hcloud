@@ -23,7 +23,7 @@ jobs:
       with:
         persist-credentials: false
     - name: Set up Go
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: go.mod
     - name: Populate module cache
@@ -42,7 +42,7 @@ jobs:
       # hack/govulncheck-filter.sh documents the allowlisted false positives.
       shell: bash
       # renovate: datasource=go depName=golang.org/x/vuln
-      run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -format json ./... | bash hack/govulncheck-filter.sh
+      run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -format json ./... | bash hack/govulncheck-filter.sh
     - name: Execute build
       run: make install
     - name: Execute tests

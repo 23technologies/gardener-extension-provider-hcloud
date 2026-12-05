@@ -265,8 +265,8 @@ func (e *ensurer) EnsureAdditionalProvisionFiles(ctx context.Context, gctx gcont
 // See gardener/gardener-extension-os-ubuntu#313.
 func addContainerdAptPinFile(new *[]extensionsv1alpha1.File) {
 	var (
-		permissions uint32 = 0644
-		content            = `Explanation: Ubuntu ships containerd 2.2.0/2.2.1 in the jammy/noble -updates
+		permissions int32 = 0644
+		content           = `Explanation: Ubuntu ships containerd 2.2.0/2.2.1 in the jammy/noble -updates
 Explanation: pockets; their 'ctr images mount' is broken (containerd/containerd#12549),
 Explanation: which gardener-node-init requires, so worker nodes never join. Fixed in
 Explanation: 2.2.2 (containerd/containerd#12831). Refuse only the broken versions so
@@ -296,7 +296,7 @@ Pin-Priority: -1
 
 func addDockerHTTPProxyFile(new *[]extensionsv1alpha1.File, httpProxyConf string) {
 	var (
-		permissions uint32 = 0644
+		permissions int32 = 0644
 	)
 
 	appendUniqueFile(new, extensionsv1alpha1.File{
@@ -313,8 +313,8 @@ func addDockerHTTPProxyFile(new *[]extensionsv1alpha1.File, httpProxyConf string
 
 func addMergeDockerJSONFile(new *[]extensionsv1alpha1.File, insecureRegistries []string) {
 	var (
-		permissions uint32 = 0755
-		template           = `#!/bin/sh
+		permissions int32 = 0755
+		template          = `#!/bin/sh
 DOCKER_CONF=/etc/docker/daemon.json
 
 if [ ! -f ${DOCKER_CONF} ]; then

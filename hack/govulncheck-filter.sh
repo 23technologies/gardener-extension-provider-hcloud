@@ -14,11 +14,6 @@ set -o pipefail
 
 # Every entry needs a reason and the condition under which it can be dropped.
 IGNORED=(
-  # GHSA-gfjv-gqf2-c888: the Go vulndb entry only has an open-ended
-  # "introduced: 0" range, so it flags every gardener version. The upstream
-  # advisory says v1.145.0+ is fixed. Drop once
-  # https://github.com/golang/vulndb/issues/6666 is resolved.
-  GO-2026-6568
 )
 
 input=$(cat)

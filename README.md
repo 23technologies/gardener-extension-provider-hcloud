@@ -17,20 +17,20 @@ For more on the extensibility concepts and a detailed proposal, see [GEP-1](http
 
 | Component | Version |
 | --- | --- |
-| Gardener | v1.153.1 |
-| Go | 1.26 (≥ 1.26.10) |
-| Hetzner Cloud CCM | v1.39.2 |
-| Hetzner Cloud CSI driver | v2.24.1 |
-| machine-controller-manager | v0.63.0 |
+| Gardener | v1.155.2 |
+| Go | 1.26 (≥ 1.26.11) |
+| Hetzner Cloud CCM | v1.39.3 |
+| Hetzner Cloud CSI driver | v2.25.0 |
+| machine-controller-manager | v0.63.1 |
 | machine-controller-manager-provider-hcloud | v0.6.0 |
 
 The full set of shipped component images is defined in [charts/images.yaml](charts/images.yaml).
 
-Go 1.26.10 is a hard floor (`go` directive in [go.mod](go.mod)): it adds the `crypto/x509` denylist for the compromised eMudhra intermediates (CVE-2026-111943). The runtime image is `distroless/static-debian13`, whose CA bundle no longer contains the emSign ECC Root CA - G3 and AAA Certificate Services roots behind them.
+Go 1.26.11 is a hard floor (`go` directive in [go.mod](go.mod)): 1.26.10 added the `crypto/x509` denylist for the compromised eMudhra intermediates (CVE-2026-111943), and 1.26.11 adds security fixes to cgo, the go command, the compiler, the linker and `net/http`. The runtime image is `distroless/static-debian13`, whose CA bundle no longer contains the emSign ECC Root CA - G3 and AAA Certificate Services roots behind them.
 
 ### Supported Kubernetes versions
 
-The extension supports the Kubernetes versions supported by the pinned Gardener release (v1.153, `SupportedVersions` 1.32–1.37). The effective lower bound is **Kubernetes 1.34**, because the Hetzner Cloud CCM (v1.38+) and CSI driver (v2.24+) dropped support for 1.33.
+The extension supports the Kubernetes versions supported by the pinned Gardener release (v1.155, `SupportedVersions` 1.33–1.37). The effective lower bound is **Kubernetes 1.34**, because the Hetzner Cloud CCM (v1.38+) and CSI driver (v2.24+) dropped support for 1.33.
 
 | Version | Support |
 | --- | --- |

@@ -59,7 +59,7 @@ kind() {
 
 install_kubectl() {
   # renovate: datasource=github-tags depName=kubernetes/kubectl
-  VERSION=v0.37.1
+  VERSION=v0.37.3
 
   if _isStale $KUBECTL $VERSION; then
     curl -fLo $KUBECTL "https://dl.k8s.io/release/${VERSION/v0/v1}/bin/$TOOLS_KERNEL/$TOOLS_ARCH/kubectl"
@@ -76,7 +76,7 @@ kubectl () {
 
 install_yq() {
   # renovate: datasource=github-releases depName=mikefarah/yq
-  VERSION=v4.54.1
+  VERSION=v4.54.3
 
   if _isStale $YQ $VERSION; then
     curl -fL -o $YQ "https://github.com/mikefarah/yq/releases/download/$VERSION/yq_${TOOLS_KERNEL}_$TOOLS_ARCH"
