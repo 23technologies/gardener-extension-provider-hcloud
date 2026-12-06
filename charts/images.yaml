@@ -22,7 +22,7 @@ images:
 - name: machine-controller-manager-provider-hcloud
   sourceRepository: https://github.com/opendefensecloud/machine-controller-manager-provider-hcloud
   repository: ghcr.io/opendefensecloud/machine-controller-manager-provider-hcloud
-  tag: v0.6.0 # renovate: datasource=github-releases depName=opendefensecloud/machine-controller-manager-provider-hcloud
+  tag: v0.6.1 # renovate: datasource=github-releases depName=opendefensecloud/machine-controller-manager-provider-hcloud
 - name: csi-driver-controller
   sourceRepository: https://github.com/hetznercloud/csi-driver
   repository: docker.io/hetznercloud/hcloud-csi-driver

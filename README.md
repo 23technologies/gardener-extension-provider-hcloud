@@ -22,7 +22,7 @@ For more on the extensibility concepts and a detailed proposal, see [GEP-1](http
 | Hetzner Cloud CCM | v1.39.3 |
 | Hetzner Cloud CSI driver | v2.25.0 |
 | machine-controller-manager | v0.63.1 |
-| machine-controller-manager-provider-hcloud | v0.6.0 |
+| machine-controller-manager-provider-hcloud | v0.6.1 |
 
 The full set of shipped component images is defined in [charts/images.yaml](charts/images.yaml).
 
